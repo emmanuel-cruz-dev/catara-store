@@ -1,0 +1,14 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex gap-2 w-full">
+  <input
+    pInputText
+    type="search"
+    formControlName="search"
+    placeholder="Buscar productos..."
+    aria-label="Buscar productos"
+    class="flex-1 min-w-0"
+  />
+  <button type="submit" pButton>
+    <svg pIcon="search"></svg>
+    Buscar
+  </button>
+</form>
