@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { MainLayout } from './layouts';
+import { EmptyLayout, MainLayout } from './layouts';
 
 export const routes: Routes = [
   {
@@ -16,5 +16,19 @@ export const routes: Routes = [
         loadChildren: () => import('./features/product').then((m) => m.PRODUCT_ROUTES),
       },
     ],
+  },
+  {
+    path: 'error',
+    component: EmptyLayout,
+    children: [
+      {
+        path: '',
+        loadChildren: () => import('./features/error').then((m) => m.ERRORS_ROUTES),
+      },
+    ],
+  },
+  {
+    path: '**',
+    redirectTo: 'error/not-found',
   },
 ];
