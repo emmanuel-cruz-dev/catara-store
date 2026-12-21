@@ -10,5 +10,6 @@ export class Footer {
   items = [
     { label: 'Inicio', routerLink: '/' },
     { label: 'Productos', routerLink: '/products' },
+    { label: 'Contacto', routerLink: '/contact' },
   ];
 }
