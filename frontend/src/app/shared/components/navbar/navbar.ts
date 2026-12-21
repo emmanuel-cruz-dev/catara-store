@@ -14,5 +14,6 @@ export class Navbar {
   items: MenuItem[] = [
     { label: 'Inicio', icon: 'home', routerLink: '/' },
     { label: 'Productos', icon: 'box', routerLink: '/products' },
+    { label: 'Contacto', icon: 'envelope', routerLink: '/contact' },
   ];
 }
