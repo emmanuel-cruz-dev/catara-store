@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 
 import { ProductSearchBar, FeaturedProducts } from '../../product';
-import { Hero, Newsletter } from '../components';
+import { Hero, Faq, Newsletter } from '../components';
 
 @Component({
   selector: 'app-landing',
-  imports: [ProductSearchBar, FeaturedProducts, Hero, Newsletter],
+  imports: [ProductSearchBar, Hero, FeaturedProducts, Faq, Newsletter],
   templateUrl: './landing.html',
 })
 export class Landing {}
