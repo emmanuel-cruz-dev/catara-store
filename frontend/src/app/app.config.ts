@@ -2,10 +2,10 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter, TitleStrategy, withInMemoryScrolling } from '@angular/router';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import { providePrimeNG } from 'primeng/config';
-import Lara from '@primeuix/themes/lara';
 
 import { routes } from './app.routes';
 import { AppTitleStrategy } from './core/strategies';
+import { CataraTheme } from './core/config';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -27,7 +27,7 @@ export const appConfig: ApplicationConfig = {
 
     providePrimeNG({
       theme: {
-        preset: Lara,
+        preset: CataraTheme,
         options: {
           darkModeSelector: false || 'none',
         },
