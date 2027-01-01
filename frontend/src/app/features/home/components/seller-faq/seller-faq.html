@@ -1,1 +1,50 @@
-<p>seller-faq works!</p>
+<section class="bg-surface-50 py-16">
+  <div class="mx-auto w-full max-w-6xl px-4">
+    <div class="grid grid-cols-4 items-start gap-6 md:grid-cols-12">
+      <article
+        class="col-span-4 min-w-0 rounded-3xl border border-surface-200 bg-surface-0 p-5 sm:p-7 md:col-span-12 lg:col-span-5"
+      >
+        <h2 class="mb-4 text-2xl font-bold text-surface-900">Abrí tu tienda en Catara</h2>
+        <p class="mb-5 max-w-xl text-surface-600">
+          Publica tu catálogo en minutos, gestiona pedidos desde un panel claro y llega a miles de
+          compradores con cobros protegidos.
+        </p>
+        <footer
+          class="flex flex-wrap items-center gap-2 [&>a]:inline-flex [&>a]:h-12 [&>a]:items-center [&>a]:rounded-full [&>a]:px-7 [&>a]:font-semibold [&>a]:transition-colors"
+        >
+          <a routerLink="/sell" class="bg-primary-800 text-white hover:bg-primary-900">
+            Empezar a vender
+          </a>
+          <a routerLink="/stores/ejemplo" class="text-primary-800 hover:bg-surface-100">
+            Ver tienda ejemplo
+          </a>
+        </footer>
+      </article>
+
+      <article
+        class="col-span-4 min-w-0 rounded-3xl border border-surface-200 bg-surface-0 px-5 pt-8 pb-5 sm:px-7 md:col-span-12 lg:col-span-7"
+      >
+        <h2 class="mb-3 text-2xl font-bold text-surface-900">Preguntas frecuentes</h2>
+        <p-accordion value="0">
+          @for (faq of faqs; track faq.question) {
+          <p-accordion-panel [value]="'' + $index">
+            <p-accordion-header>
+              <span class="text-left">{{ faq.question }}</span>
+              <ng-template #toggleicon>
+                <svg
+                  pIcon="chevron-down"
+                  class="transition-transform ease-out in-data-[p=active]:rotate-180"
+                  size="22"
+                />
+              </ng-template>
+            </p-accordion-header>
+            <p-accordion-content>
+              <p class="m-0 text-surface-600">{{ faq.answer }}</p>
+            </p-accordion-content>
+          </p-accordion-panel>
+          }
+        </p-accordion>
+      </article>
+    </div>
+  </div>
+</section>
