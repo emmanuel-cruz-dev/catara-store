@@ -1,14 +1,23 @@
-<form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex gap-2 w-full">
-  <input
-    pInputText
-    type="search"
-    formControlName="search"
-    placeholder="Buscar productos..."
-    aria-label="Buscar productos"
-    class="flex-1 min-w-0"
-  />
-  <button type="submit" pButton>
-    <svg pIcon="search"></svg>
-    Buscar
-  </button>
-</form>
+<section class="bg-surface-50">
+  <form
+    [formGroup]="form"
+    (ngSubmit)="onSubmit()"
+    role="search"
+    class="relative mx-auto w-full max-w-2xl"
+  >
+    <button
+      type="submit"
+      aria-label="Buscar"
+      class="absolute top-1/2 left-3 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full text-surface-500 focus-visible:outline-2 focus-visible:outline-primary-800"
+    >
+      <svg pIcon="search" size="18" aria-hidden="true"></svg>
+    </button>
+    <input
+      type="search"
+      formControlName="search"
+      placeholder="Buscar celulares, ropa, electrodomésticos o tiendas..."
+      aria-label="Buscar productos"
+      class="bg-white h-12 w-full min-w-0 truncate rounded-full border border-surface-200 pr-5 pl-13 text-base text-surface-900 outline-none transition-colors placeholder:text-surface-500 focus:border-primary-800 focus:bg-surface-0"
+    />
+  </form>
+</section>
