@@ -1,48 +1,80 @@
-<footer
-  class="bg-surface-50 dark:bg-surface-900 border-t border-surface-200 dark:border-surface-800"
->
+<footer class="text-sm bg-surface-0 border-t border-surface-200">
   <div
-    class="max-w-7xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6"
+    class="px-7 py-10 grid gap-10 md:grid-cols-2 lg:gap-8 lg:grid-cols-[600fr_284fr_442fr_426fr]"
   >
     <div class="space-y-2">
       <a
         routerLink="/"
-        class="flex gap-2 items-center text-xl font-bold tracking-tight text-surface-900 dark:text-surface-0 hover:opacity-80 transition-opacity"
+        class="inline-flex items-center gap-1 text-2xl font-bold text-surface-900 hover:opacity-80 transition-opacity"
       >
-        <figure class="flex items-center justify-center w-8 h-8">
-          <img
-            src="catara-round-logo.avif"
-            alt="Catara logo"
-            class="w-full object-cover"
-            width="600"
-            height="600"
-            loading="lazy"
-          />
-        </figure>
-        Catara Store
+        <img
+          src="catara-round-logo.avif"
+          alt="Logotipo de Catara Marketplace"
+          class="w-9 h-9 object-contain"
+          width="36"
+          height="36"
+          loading="lazy"
+        />
+        Catara
       </a>
-      <p class="text-sm text-surface-500 dark:text-surface-400 max-w-sm">
-        Explorá nuestro catálogo, descubrí nuevos productos y encontrá todo lo que buscás en un solo
-        lugar.
+      <p class="md:max-w-80 leading-normal text-surface-600">
+        Marketplace multivendedor confiable para comprar moda, tecnología y artículos del hogar con
+        garantía de entrega y soporte directo.
       </p>
     </div>
 
-    <nav class="flex items-center gap-8 text-sm font-medium">
-      @for (item of items; track item.label) {
-      <a
-        [routerLink]="item.routerLink"
-        class="text-surface-600 dark:text-surface-300 hover:text-primary transition-colors"
-      >
-        {{ item.label }}
-      </a>
-      }
+    @for (column of columns; track column.title) {
+    <nav [attr.aria-label]="column.title">
+      <h2 class="mb-3 text-base font-semibold text-surface-900">
+        {{ column.title }}
+      </h2>
+      <ul class="space-y-1.5">
+        @for (link of column.links; track link.label) {
+        <li>
+          <a
+            [routerLink]="link.routerLink"
+            [queryParams]="link.queryParams"
+            class="text-surface-600 hover:text-primary transition-colors"
+          >
+            {{ link.label }}
+          </a>
+        </li>
+        }
+      </ul>
     </nav>
+    }
+
+    <div>
+      <h2 class="mb-3 text-base font-semibold text-surface-900">Newsletter</h2>
+
+      <p class="mb-4 text-surface-600">Recibe ofertas semanales y nuevas tiendas verificadas.</p>
+      <form
+        class="flex flex-col sm:flex-row items-center gap-2"
+        (submit)="subscribe($event, email)"
+      >
+        <input
+          #email
+          type="email"
+          required
+          autocomplete="email"
+          aria-label="Correo electrónico"
+          placeholder="tu@correo.com"
+          class="w-full sm:w-fit min-w-0 h-10 px-5 rounded-full text-base border border-surface-200 bg-surface-100 text-surface-900 focus:outline-2 focus:outline-indigo-600"
+        />
+        <button
+          type="submit"
+          class="w-full sm:w-fit h-10 px-5 rounded-full text-sm font-semibold text-white bg-indigo-800 hover:bg-indigo-900 cursor-pointer transition-colors"
+        >
+          Unirme
+        </button>
+      </form>
+    </div>
   </div>
 
-  <div class="border-t border-surface-200/60 dark:border-surface-800/60 py-4">
-    <div class="max-w-7xl mx-auto px-6 text-xs text-surface-400 dark:text-surface-500">
-      <p>
-        © 2026 Catara Store. Proyecto desarrollado por
+  <div class="border-t border-surface-200 px-7 py-5">
+    <div class="flex flex-col sm:flex-row justify-between gap-2 text-sm text-surface-600">
+      <p class="max-w-72 md:max-w-none">
+        © 2027 Catara Marketplace. Proyecto desarrollado por
         <a
           href="https://emmanuel-cruz-dev.vercel.app/"
           class="hover:text-primary"
@@ -52,6 +84,7 @@
           >Emmanuel Cruz</a
         >.
       </p>
+      <p>Compra protegida · Pagos seguros</p>
     </div>
   </div>
 </footer>
