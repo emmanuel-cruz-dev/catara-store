@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 
-import { AuthLayout, EmptyLayout, MainLayout } from './layouts';
+import { EmptyLayout, MainLayout } from './layouts';
 
 export const routes: Routes = [
   {
@@ -19,14 +19,8 @@ export const routes: Routes = [
         path: 'contact',
         loadChildren: () => import('./features/contact').then((m) => m.CONTACT_ROUTES),
       },
-    ],
-  },
-  {
-    path: 'auth',
-    component: AuthLayout,
-    children: [
       {
-        path: '',
+        path: 'auth',
         loadChildren: () => import('./features/auth').then((m) => m.AUTH_ROUTES),
       },
     ],
