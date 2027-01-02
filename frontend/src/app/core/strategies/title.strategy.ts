@@ -4,7 +4,8 @@ import { TitleStrategy, RouterStateSnapshot } from '@angular/router';
 
 @Injectable()
 export class AppTitleStrategy extends TitleStrategy {
-  private readonly appName = 'Catara Store · Online Shop';
+  private readonly appName = 'Catara';
+  private readonly defaultTitle = 'Catara · Marketplace multivendedor';
 
   constructor(private readonly title: Title) {
     super();
@@ -16,7 +17,7 @@ export class AppTitleStrategy extends TitleStrategy {
     if (pageTitle) {
       this.title.setTitle(`${pageTitle} | ${this.appName}`);
     } else {
-      this.title.setTitle(this.appName);
+      this.title.setTitle(this.defaultTitle);
     }
   }
 }
